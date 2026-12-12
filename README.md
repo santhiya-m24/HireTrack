@@ -1,199 +1,311 @@
 # HireTrack – Smart Recruitment & Applicant Tracking System
 
-HireTrack is a full-stack **MERN (MongoDB, Express.js, React, Node.js)** recruitment and applicant tracking platform that connects job seekers, recruiters, and platform administrators through a role-based SaaS interface.
+## 1. Project Description
 
----
+HireTrack is a full-stack recruitment and applicant tracking application developed using the MERN stack. It provides a common platform for job seekers, recruiters, and administrators to manage the recruitment process.
 
-## Key Features
+Job seekers can explore job opportunities, apply for suitable positions, and track their applications. Recruiters can publish job openings, review candidates, and manage the hiring process. Administrators can monitor users, companies, jobs, and applications through a centralized dashboard.
+
+The main goal of HireTrack is to make recruitment easier by bringing job searching, candidate management, and application tracking into one platform.
+
+## 2. Features and Functionality
 
 ### Job Seeker
-- Register, log in, and manage personal profile, skills, work experience, and education.
-- Upload, replace, and download resumes (`PDF`, `DOC`, `DOCX` up to 5 MB via Multer).
-- Search and filter open vacancies by keyword, location, job type, work mode, experience level, and sort order.
-- View full job descriptions and company details, and apply with a cover letter and resume.
-- Duplicate application prevention (enforced at both API level and MongoDB unique index).
-- Track 6-stage application status history (`Applied`, `Under Review`, `Shortlisted`, `Interview Scheduled`, `Selected`, `Rejected`), interview schedules, and notifications.
+- Register and log in securely.
+- Create and update personal profiles.
+- Add skills, education, and work experience.
+- Upload and manage resumes in PDF, DOC, or DOCX format.
+- Search and filter job openings by keyword, location, job type, work mode, and experience level.
+- View job descriptions and company information.
+- Apply for jobs with a cover letter and resume.
+- Track application status and interview details.
+- Receive notifications about application updates.
 
 ### Recruiter
-- Register and manage organization profile (`Company`).
-- Create, edit, pause/close, and delete job postings.
-- Filter applicants by job, status, or keyword, and securely download candidate resumes.
-- Shortlist or reject candidates with one click, update status with notes, and schedule interview stages (round name, date/time, mode, meeting link/location, interviewer, outcome).
-- Analytics dashboard powered by **Recharts**.
+- Register and manage company profiles.
+- Create, update, pause, and delete job postings.
+- View applicants for published jobs.
+- Search and filter applicants.
+- Download candidate resumes.
+- Shortlist or reject candidates.
+- Update application status.
+- Schedule interviews and manage interview details.
+- View recruitment statistics through the dashboard.
 
-### Admin
-- Platform-wide overview dashboard with **Recharts** visualizations (application funnel & user role distribution).
-- Manage users and recruiters (activate/deactivate or delete accounts) and verify companies.
-- Moderate all job postings and monitor all applications across the platform.
+### Administrator
+- View overall platform statistics.
+- Manage job seekers and recruiters.
+- Activate or deactivate user accounts.
+- Verify company profiles.
+- Monitor job postings and applications.
+- View analytics through dashboard charts.
 
----
+### Other Features
+- JWT-based authentication.
+- Role-based access control.
+- Password hashing using bcrypt.
+- Resume upload validation using Multer.
+- Prevention of duplicate job applications.
+- Application status history.
+- In-app notification system.
+- Dashboard charts using Recharts.
 
-## Technology Stack
+## 3. Technologies Used
 
-- **Frontend:** React 18, Vite, React Router DOM, Tailwind CSS, Axios, Recharts, Lucide React
-- **Backend:** Node.js, Express.js, Mongoose, JWT (`jsonwebtoken`), `bcrypt`, Multer, Helmet, CORS
-- **Database:** MongoDB
+| Area | Technologies |
+|---|---|
+| Frontend | React.js, React Router DOM, Vite |
+| Styling | Tailwind CSS |
+| Backend | Node.js, Express.js |
+| Database | MongoDB |
+| Database ODM | Mongoose |
+| Authentication | JWT, bcrypt |
+| API Communication | Axios |
+| File Upload | Multer |
+| Security | Helmet, CORS |
+| Charts | Recharts |
+| Icons | Lucide React |
+| Version Control | Git and GitHub |
+| AI Development Tools | Antigravity and CodeZero |
 
----
+## 4. Application Architecture
 
-## Project Folder Structure
+HireTrack follows a client-server architecture using the MERN stack.
+
+### Frontend
+The frontend is developed using React and Vite. It contains reusable components, separate pages for each user role, and authentication context for managing user sessions. Axios is used to communicate with backend APIs.
+
+### Backend
+The backend is developed using Node.js and Express.js. It handles authentication, user requests, business logic, file uploads, and database operations.
+
+### Database
+MongoDB is used to store application data. Mongoose is used to define schemas and interact with the database.
+
+The application uses the following main models:
+
+- **User:** Stores user details, login credentials, and roles.
+- **Company:** Stores company profile information.
+- **Job:** Stores job posting details.
+- **Application:** Stores candidate applications and their status history.
+- **Notification:** Stores notifications for users.
+
+### Project Structure
 
 ```text
 hiretrack/
-├── .env.example
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── middleware/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── seed/
+│   │   ├── utils/
+│   │   ├── app.js
+│   │   └── server.js
+│   ├── tests/
+│   └── uploads/
+├── frontend/
+│   ├── src/
+│   │   ├── api/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   └── utils/
+│   └── package.json
 ├── .gitignore
 ├── package.json
-├── README.md
-├── backend/
-│   ├── .env.example
-│   ├── package.json
-│   ├── tests/
-│   │   └── api.test.js
-│   ├── uploads/
-│   │   └── resumes/
-│   └── src/
-│       ├── app.js
-│       ├── server.js
-│       ├── config/db.js
-│       ├── controllers/
-│       ├── middleware/
-│       ├── models/
-│       ├── routes/
-│       ├── seed/seedData.js
-│       └── utils/
-└── frontend/
-    ├── .env.example
-    ├── index.html
-    ├── package.json
-    ├── postcss.config.js
-    ├── tailwind.config.js
-    ├── vite.config.js
-    └── src/
-        ├── api/axios.js
-        ├── components/
-        ├── context/AuthContext.jsx
-        ├── pages/
-        └── utils/formatters.js
+└── README.md
 ```
 
----
+### Application Workflow
 
-## Installation & Execution Instructions
+User Interface → React Frontend → Express API → Controllers → Mongoose Models → MongoDB
+
+The backend uses authentication and role-based authorization middleware to control access to protected operations.
+
+## 5. Setup and Installation Instructions
 
 ### Prerequisites
-- **Node.js** v18+ (verified on v24.13.0)
-- **npm** v9+
-- **MongoDB** running locally on `mongodb://127.0.0.1:27017` (or a MongoDB Atlas URI)
 
-### 1. Configure Environment Variables
-Copy the example environment files and customize values if needed:
+- Node.js (v18 or later)
+- npm
+- MongoDB (local installation or MongoDB Atlas)
+- Git
+- Visual Studio Code or another code editor
+
+### Clone the Repository
 
 ```bash
-# Backend
-cp backend/.env.example backend/.env
-
-# Frontend
-cp frontend/.env.example frontend/.env
+git clone https://github.com/santhiya-m24/HireTrack.git
+cd HireTrack
 ```
 
-`backend/.env`:
-```env
-PORT=5000
-NODE_ENV=development
-MONGO_URI=mongodb://127.0.0.1:27017/hiretrack
-JWT_SECRET=replace_with_a_strong_random_secret_key
-JWT_EXPIRES_IN=7d
-CLIENT_URL=http://localhost:5173
-```
+### Install Dependencies
 
-`frontend/.env`:
-```env
-VITE_API_URL=http://localhost:5000/api
-```
+From the project root, run:
 
-### 2. Install Dependencies
 ```bash
 npm run install:all
 ```
 
-### 3. Seed Sample Data (Recommended for Demo)
+### Configure Environment Variables
+
+Create the environment files using the example files provided in the project.
+
+Backend: `backend/.env`
+
+```env
+PORT=5000
+NODE_ENV=development
+MONGO_URI=mongodb://127.0.0.1:27017/hiretrack
+JWT_SECRET=your_strong_secret_key
+JWT_EXPIRES_IN=7d
+CLIENT_URL=http://localhost:5173
+```
+
+Frontend: `frontend/.env`
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+Update the values according to your local MongoDB configuration.
+
+Do not upload `.env` files or private credentials to GitHub.
+
+## 6. Instructions to Run the Application
+
+Make sure MongoDB is running before starting the application.
+
+### Seed Sample Data (Optional)
+
+From the project root:
+
 ```bash
 npm run seed
 ```
 
-### 4. Run Backend & Frontend
-Open two terminals in the project root:
+### Start the Backend
+
+Open a terminal in the project root and run:
 
 ```bash
-# Terminal 1 – Backend API (http://localhost:5000)
 npm run dev:backend
+```
 
-# Terminal 2 – Frontend Vite Dev Server (http://localhost:5173)
+The backend API runs at:
+
+`http://localhost:5000`
+
+### Start the Frontend
+
+Open another terminal in the project root and run:
+
+```bash
 npm run dev:frontend
 ```
 
+Open the application in your browser:
+
+`http://localhost:5173`
+
+### Demo Accounts
+
+After running the seed command, the following sample accounts can be used:
+
+| Role | Email | Password |
+|---|---|---|
+| Job Seeker | alex@seeker.io | Password123! |
+| Recruiter | recruiter@novatech.io | Password123! |
+| Admin | admin@hiretrack.io | Password123! |
+
+These are sample development accounts, not real user credentials.
+
+## 7. Screenshots and Demonstration
+
+Screenshots of the main application pages will be included here to demonstrate the working application.
+
+
+1. Home page
+2. Login page
+3. Job seeker dashboard
+4. Job search and job details
+5. Recruiter dashboard
+6. Admin dashboard
+7.codezero demo
+
+ screenshot references:
+
+## 7. Screenshots
+
+### Home Page
+![Home Page](screenshots/home.png)
+
+### Login Page
+![Login Page](screenshots/login%20page.png)
+
+### Job Seeker Dashboard
+![Job Seeker Dashboard](screenshots/seeker%20dashboard.png)
+
+### Job Search
+![Job Search](screenshots/job%20search.png)
+
+### Recruiter Dashboard
+![Recruiter Dashboard](screenshots/recruiter%20dashboard.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/admin%20dashboard.png)
+ 
+ ###codezero demo
+ [codezero demo](screenshots/codezero%20demo.png)
+
+
+## 8. AI Development Experience
+
+AI-assisted development tools were used during the development of HireTrack.
+
+**Antigravity:** Helped with the initial project structure and implementation of the application. Its output was reviewed and the application workflows were tested during development.
+
+**CodeZero:** The CodeZero VS Code extension was used to explore the project structure and understand the existing implementation. It helped review the application architecture, authentication and authorization, backend APIs, and frontend functionality.
+
+The suggestions provided by these tools were used as development assistance. The application was also run and its main workflows were checked independently.
+
+## 9. Specific Tasks Performed Using CodeZero
+
+The following four activities were carried out using CodeZero during the development and review of HireTrack.
+
+### Task 1 – Project Architecture Analysis
+- Explored the frontend and backend folder structure.
+- Reviewed the database models, API routes, and controllers.
+- Understood how the different user roles interact with the application.
+
+### Task 2 – Authentication and Security Review
+- Reviewed user registration and login.
+- Examined JWT authentication and password hashing.
+- Checked role-based access control and protected routes.
+
+### Task 3 – Backend API Review
+- Reviewed Express routes and controllers.
+- Examined request validation and database operations.
+- Looked at error handling and duplicate application prevention.
+
+### Task 4 – Frontend Functionality Review
+- Reviewed React pages and reusable components.
+- Examined routing and authentication context.
+- Checked API integration and the dashboards for different user roles.
+
+These activities helped me understand the existing codebase, review important application workflows, and identify areas that needed attention.
+
 ---
 
-## Demo Instructions & Seeded Accounts
+## Project Status
 
-After running `npm run seed`, open `http://localhost:5173` and use the quick-fill demo buttons on the **Sign In** page (all demo accounts use password `Password123!`):
+The main HireTrack workflows have been run and checked during development, including registration, login, job searching, job posting, applying for jobs, recruiter applicant management, and admin operations.
 
-| Role | Email | Password | Capabilities to Explore |
-| :--- | :--- | :--- | :--- |
-| **Job Seeker** | `alex@seeker.io` | `Password123!` | Browse/filter jobs, upload resume, apply, view timeline & notifications |
-| **Recruiter** | `recruiter@novatech.io` | `Password123!` | Manage NovaTech profile, post/edit jobs, review resumes, schedule interviews |
-| **Admin** | `admin@hiretrack.io` | `Password123!` | View platform Recharts analytics, manage users, verify companies, moderate jobs |
+## Author
 
-### Suggested Walkthrough
-1. Sign in as **Job Seeker** (`alex@seeker.io`) → inspect **Dashboard** charts → open **Browse Jobs** → apply to an open job.
-2. Try applying to the same job a second time to verify duplicate prevention (`Already Applied` state / `409 Conflict`).
-3. Sign in as **Recruiter** (`recruiter@novatech.io`) → open **Applicants** → download the candidate's resume → update status to `Shortlisted` → schedule an interview stage.
-4. Sign back in as **Job Seeker** → check **Notifications** and **My Applications → Track** to see the live status timeline and interview schedule.
-5. Sign in as **Admin** (`admin@hiretrack.io`) → inspect **Platform Overview**, **Manage Users**, **Manage Jobs**, and **All Applications**.
+**M. Santhiya**
 
----
-
-## Running Automated Tests
-
-```bash
-cd backend
-npm test
-```
-
-The test suite (`backend/tests/api.test.js`) runs against a dedicated `hiretrack_test` MongoDB database and verifies health check, registration, duplicate email guards, login, role-based access control, job creation/search, Multer resume upload validation, duplicate application prevention, status transitions, interview scheduling, resume downloads, and role dashboards.
-
----
-
-## API Overview
-
-- `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`, `PUT /api/auth/password`
-- `PUT /api/users/profile`, `POST /api/users/resume`, `GET /api/users/resume`, `GET /api/users/dashboard/seeker`
-- `GET /api/companies/my`, `PUT /api/companies/my`, `GET /api/companies/:id`
-- `GET /api/jobs`, `GET /api/jobs/:id`, `GET /api/jobs/recruiter/my`, `GET /api/jobs/recruiter/dashboard`, `POST /api/jobs`, `PUT /api/jobs/:id`, `DELETE /api/jobs/:id`
-- `POST /api/applications/job/:jobId`, `GET /api/applications/my`, `GET /api/applications/recruiter`, `GET /api/applications/:id`, `GET /api/applications/:id/resume`, `PATCH /api/applications/:id/status`, `PATCH /api/applications/:id/interview`
-- `GET /api/notifications`, `PATCH /api/notifications/read-all`, `PATCH /api/notifications/:id/read`, `DELETE /api/notifications/:id`
-- `GET /api/admin/stats`, `GET /api/admin/users`, `PATCH /api/admin/users/:id/toggle-status`, `DELETE /api/admin/users/:id`, `GET /api/admin/companies`, `PATCH /api/admin/companies/:id/verify`, `GET /api/admin/jobs`, `GET /api/admin/applications`
-
----
-
-## Code0 VS Code Extension Development Log
-
-> **Note:** The initial codebase was scaffolded outside VS Code, so **no Code0 extension usage has been claimed yet**. Before final submission, open this repository in VS Code with the **Code0 VS Code Extension by Frigga** active, perform 3–5 real development/review/refactoring sessions, independently verify each change, and record your actual logs below.
-
-### Activity Template (Complete in VS Code with Code0)
-1. **Architecture Review with Code0**
-   - *How Code0 helped:* `<Describe prompt/session in Code0>`
-   - *Independently verified:* `<What files/behaviors you inspected and tested>`
-   - *Final outcome:* `<Result>`
-2. **React Component Enhancement / Refactoring**
-   - *How Code0 helped:* `<Describe>`
-   - *Independently verified:* `<Describe>`
-   - *Final outcome:* `<Result>`
-3. **Express API & MongoDB Integration Check**
-   - *How Code0 helped:* `<Describe>`
-   - *Independently verified:* `<Describe>`
-   - *Final outcome:* `<Result>`
-4. **Debugging / Testing Assistance**
-   - *How Code0 helped:* `<Describe>`
-   - *Independently verified:* `<Describe>`
-   - *Final outcome:* `<Result>`
+MCA Final Year Student
