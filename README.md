@@ -276,29 +276,26 @@ The suggestions provided by these tools were used as development assistance. The
 
 The following four activities were carried out using CodeZero during the development and review of HireTrack.
 
-### Task 1 – Project Architecture Analysis
-- Explored the frontend and backend folder structure.
-- Reviewed the database models, API routes, and controllers.
-- Understood how the different user roles interact with the application.
+Task 1 – Project Architecture Analysis
+How CodeZero helped: Explored the frontend and backend folder structure, database models, API routes, and controllers.
+Independent verification: Checked the suggested project structure against the actual source files.
+Outcome: Understood how the frontend, backend, database, and different user roles are connected.
 
-### Task 2 – Authentication and Security Review
-- Reviewed user registration and login.
-- Examined JWT authentication and password hashing.
-- Checked role-based access control and protected routes.
+Task 2 – Authentication and Security Review
+How CodeZero helped: Reviewed user registration, login, JWT authentication, password hashing, role-based access control, and protected routes.
+Independent verification: Examined the authentication controllers, routes, and middleware in the project.
+Outcome: Improved understanding of the authentication process and how access is controlled for different user roles.
 
-### Task 3 – Backend API Review
-- Reviewed Express routes and controllers.
-- Examined request validation and database operations.
-- Looked at error handling and duplicate application prevention.
+Task 3 – Backend API Review
+How CodeZero helped: Reviewed Express routes, controllers, request validation, database operations, error handling, and duplicate application prevention.
+Independent verification: Checked the backend implementation and tested the major application workflows.
+Outcome: Gained a better understanding of API processing, database interactions, and backend error handling.
 
-### Task 4 – Frontend Functionality Review
-- Reviewed React pages and reusable components.
-- Examined routing and authentication context.
-- Checked API integration and the dashboards for different user roles.
-
-These activities helped me understand the existing codebase, review important application workflows, and identify areas that needed attention.
-
----
+Task 4 – Frontend Functionality Review
+How CodeZero helped: Reviewed React pages, reusable components, routing, authentication context, API integration, and role-based dashboards.
+Independent verification: Ran the application and manually checked the main workflows for different user roles.
+Outcome: Understood how frontend components communicate with backend APIs and how users navigate through the application.
+These activities helped me understand the existing codebase, review important application workflows, and verify the application's functionality.
 
 ## Project Status
 
